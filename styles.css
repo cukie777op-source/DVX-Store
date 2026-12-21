@@ -97,3 +97,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .hero-cube,.float-card,.product-card{will-change:auto;transition:none}
  .product-card,.product-card:hover{transform:none}
 }
+
+
+/* Correção definitiva: o ícone inteiro deve caber na área da capa */
+#productGrid .product-cover{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ height:190px;
+ min-height:190px;
+ padding:18px;
+ overflow:hidden;
+}
+#productGrid .product-cover > img{
+ position:relative;
+ display:block;
+ flex:0 1 auto;
+ width:auto !important;
+ height:auto !important;
+ max-width:100% !important;
+ max-height:100% !important;
+ object-fit:contain !important;
+ object-position:center center !important;
+ padding:0 !important;
+ margin:auto;
+ transform:none !important;
+}
+#productGrid .product-card:hover .product-cover > img{
+ transform:none !important;
+}
+@media(max-width:650px){
+ #productGrid .product-cover{height:160px;min-height:160px;padding:14px}
+}
+@media(max-width:390px){
+ #productGrid .product-cover{height:190px;min-height:190px}
+}

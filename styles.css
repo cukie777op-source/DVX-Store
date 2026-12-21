@@ -52,3 +52,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:650px){.topbar{height:66px;padding:0 5%}.main-nav{display:none;position:absolute;top:65px;left:0;right:0;height:auto;padding:12px 5%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.nav-link{height:42px}.nav-link.active:after{left:auto;width:28px}.mobile-menu{display:block}.hero{grid-template-columns:1fr;padding:55px 0 30px;min-height:0}.hero-art{height:270px;transform:scale(.82);margin-top:10px}.hero h1{letter-spacing:-2.5px}.hero-meta{margin-top:25px;flex-wrap:wrap}.catalog-section,.favorites-section,.admin-section{padding-top:20px}.toolbar{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-cover{height:145px}.modal{padding:24px 19px}.detail-modal{padding:18px}}
 @media(max-width:390px){.top-actions{gap:6px}.user-button{padding:9px 10px}.product-grid{grid-template-columns:1fr}.product-cover{height:190px}.hero-art{margin-inline:-25px}}
 @media(prefers-reduced-motion:reduce){.hero-cube,.float-card{animation:none}}
+
+
+/* DVX 3D pointer depth: hero and product cards follow the cursor */
+.hero-art{perspective:1100px;transform-style:preserve-3d}
+.hero-cube{transform:perspective(800px) rotateX(var(--look-y,0deg)) rotateY(var(--look-x,0deg)) rotateZ(-8deg);transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out}
+.orbit{transform:translateZ(-35px) rotate(-24deg)}
+.orbit-b{transform:translateZ(-65px) rotate(55deg)}
+.float-card{transform:translate3d(var(--float-x,0px),var(--float-y,0px),35px);will-change:transform;transition:transform .18s ease-out}
+.product-card{transform:perspective(900px) rotateX(var(--card-y,0deg)) rotateY(var(--card-x,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out,border-color .22s,box-shadow .22s}
+.product-card:hover{transform:perspective(900px) translateY(-5px) rotateX(var(--card-y,0deg)) rotateY(var(--card-x,0deg));}
+.product-cover{transform:translateZ(12px)}
+.product-info{transform:translateZ(7px)}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
+ .hero-cube,.float-card,.product-card{will-change:auto;transition:none}
+ .product-card,.product-card:hover{transform:none}
+}

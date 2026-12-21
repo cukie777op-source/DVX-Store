@@ -213,3 +213,20 @@ body{--red:#2684ff}
 @media(max-width:390px){
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+
+/* Cards do catálogo com formato quadrado */
+.product-grid .app-tile{
+ aspect-ratio:1 / 1;
+ width:100%;
+ min-height:0;
+ align-self:start;
+ justify-content:center;
+}
+@media(max-width:650px){
+ .product-grid .app-tile .product-cover{width:64px;height:64px;min-height:64px}
+ .product-grid .app-tile{aspect-ratio:1 / 1}
+}
+@media(max-width:390px){
+ .product-grid .app-tile .product-cover{width:64px;height:64px;min-height:64px}
+}

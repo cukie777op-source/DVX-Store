@@ -258,3 +258,26 @@ body{--red:#2684ff}
   flex-basis:76px;
  }
 }
+
+
+/* Tema DVX: faixa luminosa rápida e transição suave */
+body,body *{transition-property:background-color,color,border-color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+body::after{
+ content:"";position:fixed;z-index:99999;top:-35%;left:-45%;width:28%;height:170%;
+ pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--red) 12%,transparent) 25%,color-mix(in srgb,var(--red) 72%,white) 50%,color-mix(in srgb,var(--red) 18%,transparent) 75%,transparent 100%);
+ filter:blur(9px);transform:skewX(-18deg) translateX(-150vw);
+}
+body.theme-flash::after{animation:dvx-theme-sweep .58s cubic-bezier(.2,.75,.25,1) both}
+@keyframes dvx-theme-sweep{
+ 0%{opacity:0;transform:skewX(-18deg) translateX(-150vw)}
+ 12%{opacity:.9}
+ 78%{opacity:.8}
+ 100%{opacity:0;transform:skewX(-18deg) translateX(650vw)}
+}
+#themeToggle{transition:transform .25s ease,background-color .25s ease,color .25s ease}
+#themeToggle:active{transform:rotate(-18deg) scale(.88)}
+@media(prefers-reduced-motion:reduce){
+ body.theme-flash::after{animation:none}
+ body,body *{transition-duration:.01ms!important}
+}

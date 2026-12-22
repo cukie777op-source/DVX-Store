@@ -280,12 +280,13 @@ body[data-theme="pearl"]{--red:#3978d6;--theme-accent:#3978d6;--theme-accent-2:#
 .ambient-one{background:var(--theme-accent)}
 .ambient-two{background:var(--theme-accent-2)}
 .float-icon.red{background:var(--red)}
-#themeSweep{position:fixed;z-index:99999;inset:0;pointer-events:none;overflow:hidden;opacity:0}
-#themeSweep:before{content:"";position:absolute;top:-35%;left:-42%;width:26%;height:170%;transform:skewX(-22deg);filter:blur(8px);background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--red) 18%,transparent) 22%,color-mix(in srgb,var(--red) 85%,white) 50%,color-mix(in srgb,var(--red) 24%,transparent) 78%,transparent 100%);box-shadow:0 0 65px color-mix(in srgb,var(--red) 60%,transparent)}
-#themeSweep.active{opacity:1;animation:dvx-sweep-opacity .72s ease-out both}
-#themeSweep.active:before{animation:dvx-sweep-travel .72s cubic-bezier(.18,.72,.24,1) both}
-@keyframes dvx-sweep-opacity{0%,100%{opacity:0}10%,78%{opacity:1}}
-@keyframes dvx-sweep-travel{from{transform:skewX(-22deg) translateX(-20vw)}to{transform:skewX(-22deg) translateX(620vw)}}
+/* Faixa luminosa global, visível mesmo com movimento reduzido */
+#themeSweep{position:fixed;inset:0;z-index:999999;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden}
+#themeSweep:before{content:"";position:absolute;top:-30%;left:0;width:34vw;height:160%;transform:translate3d(-150vw,0,0) skewX(-20deg);background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--theme-accent) 22%,transparent) 18%,var(--theme-accent) 48%,color-mix(in srgb,var(--theme-accent) 30%,white) 55%,color-mix(in srgb,var(--theme-accent) 18%,transparent) 82%,transparent 100%);filter:blur(3px);box-shadow:0 0 45px 12px color-mix(in srgb,var(--theme-accent) 70%,transparent)}
+#themeSweep.active{visibility:visible;opacity:1}
+#themeSweep.active:before{animation:dvx-theme-light-sweep .68s cubic-bezier(.18,.72,.22,1) both}
+@keyframes dvx-theme-light-sweep{0%{transform:translate3d(-150vw,0,0) skewX(-20deg);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate3d(360vw,0,0) skewX(-20deg);opacity:0}}
+body,.topbar,.product-card,.app-tile,.search-box,.chip,.theme-picker-wrap,.modal,.admin-form,.hero-cube{transition:background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
 .theme-picker-wrap:focus-within{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
 @media(max-width:650px){.theme-picker-wrap{padding:0 7px;gap:4px}.theme-picker{max-width:105px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){#themeSweep{display:none}}
+
